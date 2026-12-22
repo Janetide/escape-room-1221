@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Keeper's Lantern — an escape room</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="stage">
+  <header id="topbar">
+    <div class="tb-title">
+      <div class="tb-name">THE KEEPER'S LANTERN</div>
+      <div class="tb-hook">The lighthouse beam blinks the code — but only if you count it.</div>
+    </div>
+    <div class="tb-stat"><span class="tb-label">SCORE</span><span class="tb-value" id="score">0</span></div>
+    <div class="tb-stat"><span class="tb-label">TIME LEFT</span><span class="tb-value" id="time">15:00</span></div>
+    <div class="tb-stat"><span class="tb-label">CLUES</span><span class="tb-value" id="clues">0/9</span></div>
+  </header>
+
+  <div id="middle">
+    <aside id="left">
+      <h2>ESCAPE PLAN</h2>
+      <ol id="plan"></ol>
+      <div id="hint-box">
+        <button id="hint-btn" disabled>HINT — the room must stall first</button>
+        <p id="hint-text">A hint opens after 45 quiet seconds with no progress.</p>
+      </div>
+    </aside>
+
+    <section id="room" aria-label="The keeper's study">
+      <!-- the wall -->
+      <div class="wall"></div>
+
+      <!-- painting: the clue hidden in plain sight -->
+      <button class="hotspot" id="obj-painting" style="left:200px;top:18px;width:200px;height:140px" data-obj="painting" title="Painting">
+        <span class="pulse"></span>
+        <svg viewBox="0 0 200 140" aria-label="Painting of a lighthouse">
+          <rect width="200" height="140" fill="#2b4a5e"/>
+          <rect y="96" width="200" height="44" fill="#1d3342"/>
+          <path d="M0 96 Q50 88 100 96 T200 96 V140 H0 Z" fill="#24404f"/>
+          <rect x="92" y="18" width="16" height="82" fill="#e8ddc4"/>
+          <rect x="92" y="34" width="16" height="8" fill="#a33d2e"/>
+          <rect x="92" y="58" width="16" height="8" fill="#a33d2e"/>
+          <rect x="88" y="8" width="24" height="12" fill="#f5b942"/>
+          <rect x="95" y="26" width="4" height="5" fill="#ffd766"/>
+          <rect x="95" y="44" width="4" height="5" fill="#ffd766"/>
+          <rect x="95" y="66" width="4" height="5" fill="#ffd766"/>
+          <path d="M30 108 h34 l-6 10 h-22 Z" fill="#5a3d26"/>
+          <path d="M38 108 L48 88 L58 108 Z" fill="#e8ddc4"/>
+          <path d="M40 52 q5 -6 10 0 M58 40 q5 -6 10 0 M120 34 q5 -6 10 0 M138 58 q5 -6 10 0" stroke="#e8ddc4" stroke-width="2" fill="none"/>
+        </svg>
+        <span class="obj-tag">PAINTING</span>
+      </button>
+
+      <!-- clock stopped at 4:17 -->
+      <button class="hotspot" id="obj-clock" style="left:430px;top:26px;width:84px;height:84px" data-obj="clock" title="Wall clock">
+        <span class="pulse"></span>
+        <svg viewBox="0 0 84 84">
+          <circle cx="42" cy="42" r="40" fill="#e8ddc4" stroke="#5a3d26" stroke-width="4"/>
+          <circle cx="42" cy="42" r="3" fill="#1d2f3a"/>
+          <line x1="42" y1="42" x2="52" y2="62" stroke="#1d2f3a" stroke-width="4" stroke-linecap="round"/>
+          <line x1="42" y1="42" x2="66" y2="50" stroke="#1d2f3a" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <span class="obj-tag">4:17</span>
+      </button>
+
+      <!-- storm window with the flashing beam -->
+      <button class="hotspot" id="obj-window" style="left:540px;top:18px;width:150px;height:150px" data-obj="window" title="Storm window">
+        <span class="pulse"></span>
+        <span class="beam"></span>
+        <span class="rain"></span>
+        <span class="win-frame"></span>
+        <span class="obj-tag">STORM WINDOW</span>
+      </button>
+
+      <!-- bookshelf -->
+      <button class="hotspot" id="obj-bookshelf" style="left:24px;top:190px;width:150px;height:280px" data-obj="bookshelf" title="Bookshelf">
+        <span class="pulse"></span>
+        <span class="shelf"><i style="--c:#a33d2e"></i><i style="--c:#c9a227"></i><i style="--c:#2e6b4f"></i><i style="--c:#3d5a80"></i><i style="--c:#7a5230"></i><i style="--c:#a33d2e"></i></span>
+        <span class="shelf"><i style="--c:#3d5a80"></i><i style="--c:#2e6b4f"></i><i style="--c:#c9a227"></i><i style="--c:#a33d2e"></i><i style="--c:#7a5230"></i><i style="--c:#3d5a80"></i></span>
+        <span class="shelf"><i style="--c:#7a5230"></i><i style="--c:#a33d2e"></i><i style="--c:#2e6b4f"></i><i style="--c:#c9a227"></i><i style="--c:#3d5a80"></i><i style="--c:#7a5230"></i></span>
+        <span class="obj-tag">BOOKSHELF</span>
+      </button>
+
+      <!-- wall charts -->
+      <button class="hotspot" id="obj-charts" style="left:200px;top:190px;width:120px;height:90px" data-obj="charts" title="Wall charts">
+        <span class="pulse"></span>
+        <span class="chart">TIDE TABLE<br>· · ·<br><s>east wing</s></span>
+        <span class="obj-tag">CHARTS</span>
+      </button>
+
+      <!-- oilskin coat -->
+      <button class="hotspot" id="obj-coat" style="left:340px;top:190px;width:90px;height:120px" data-obj="coat" title="Oilskin coat">
+        <span class="pulse"></span>
+        <span class="coat"></span>
+        <span class="obj-tag">COAT</span>
+      </button>
+
+      <!-- telescope -->
+      <button class="hotspot" id="obj-telescope" style="left:460px;top:200px;width:60px;height:130px" data-obj="telescope" title="Brass telescope">
+        <span class="pulse"></span>
+        <span class="scope"></span>
+        <span class="obj-tag">TELESCOPE</span>
+      </button>
+
+      <!-- the cat -->
+      <button class="hotspot" id="obj-cat" style="left:520px;top:520px;width:120px;height:44px" data-obj="cat" title="Mackerel the cat">
+        <span class="pulse"></span>
+        <span class="cat">MACKEREL</span>
+        <span class="obj-tag">THE CAT</span>
+      </button>
+
+      <!-- rug with the curled corner -->
+      <button class="hotspot" id="obj-rug" style="left:200px;top:520px;width:300px;height:44px" data-obj="rug" title="Worn rug">
+        <span class="pulse"></span>
+        <span class="rug">~ ~ &nbsp;WORN RUG&nbsp; ~ ~</span>
+        <span class="obj-tag">RUG</span>
+      </button>
+
+      <!-- desk with the keypad drawer -->
+      <button class="hotspot" id="obj-desk" style="left:200px;top:330px;width:300px;height:170px" data-obj="desk" title="Desk drawer">
+        <span class="pulse"></span>
+        <span class="desk-top"></span>
+        <span class="drawer"><span class="keypad-plate">· · · ·</span></span>
+        <span class="inkwell"></span>
+        <span class="candle-stick"><span class="flame"></span></span>
+        <span class="obj-tag">DESK — KEYPAD DRAWER</span>
+      </button>
+
+      <!-- brass cabinet with the dial -->
+      <button class="hotspot" id="obj-cabinet" style="left:520px;top:330px;width:150px;height:170px" data-obj="cabinet" title="Brass cabinet">
+        <span class="pulse"></span>
+        <span class="cab-body"></span>
+        <span class="dial-plate">⚓ ★</span>
+        <span class="obj-tag">BRASS CABINET</span>
+      </button>
+
+      <!-- the door with the word lock -->
+      <button class="hotspot" id="obj-door" style="left:700px;top:150px;width:100px;height:400px" data-obj="door" title="The door">
+        <span class="pulse"></span>
+        <span class="door-body"></span>
+        <span class="word-plate">N · O · R · A</span>
+        <span class="obj-tag">THE DOOR</span>
+      </button>
+
+      <!-- the frozen decision box -->
+      <div id="decision" class="hidden" role="dialog" aria-label="Your call">
+        <div class="dec-title">YOUR CALL — THE BEAM FLASHES</div>
+        <div class="dec-sub">The lamp sweeps the sea. Something in the flash feels counted.</div>
+        <button class="dec-opt" id="dec-count"><b>1</b> COUNT THE FLASHES <span class="dec-cost">+50 · reveals the code</span></button>
+        <button class="dec-opt" id="dec-ignore"><b>2</b> IGNORE IT <span class="dec-cost">the beam keeps sweeping</span></button>
+        <div class="dec-timer"><span id="dec-secs">8</span> s</div>
+      </div>
+
+      <!-- generic modal -->
+      <div id="modal" class="hidden"><div id="modal-card"></div></div>
+      <div id="toast" class="hidden"></div>
+    </section>
+
+    <aside id="right">
+      <div id="keeper">
+        <div class="keeper-face">E·M</div>
+        <div class="keeper-name">ELIAS MARLOWE</div>
+        <div class="keeper-role">Keeper of Marrow Light, 1897</div>
+        <p class="keeper-line">“The light never lies. Count what it shows you.”</p>
+      </div>
+      <div class="gauge-box">
+        <div class="gauge-label">CLUES FOUND</div>
+        <svg class="gauge" viewBox="0 0 80 80">
+          <circle cx="40" cy="40" r="34" class="gauge-track"/>
+          <circle cx="40" cy="40" r="34" class="gauge-fill" id="clue-arc"/>
+          <text x="40" y="46" class="gauge-num" id="clue-num">0/9</text>
+        </svg>
+      </div>
+      <div class="gauge-box">
+        <div class="gauge-label">LAMP OIL</div>
+        <svg class="gauge" viewBox="0 0 80 80">
+          <circle cx="40" cy="40" r="34" class="gauge-track"/>
+          <circle cx="40" cy="40" r="34" class="gauge-fill oil" id="oil-arc"/>
+          <text x="40" y="46" class="gauge-num" id="oil-num">100%</text>
+        </svg>
+      </div>
+      <p class="room-note">Rain on the glass. A lamp that will not stay lit. The keeper left in a hurry — find what he left behind.</p>
+    </aside>
+  </div>
+
+  <footer id="bottom">
+    <div id="inventory"></div>
+    <div class="bottom-gauges">
+      <div class="mini-gauge"><span class="mg-label">OIL</span><span class="mg-val" id="oil-mini">100%</span></div>
+      <div class="mini-gauge"><span class="mg-label">TIME</span><span class="mg-val" id="time-mini">15:00</span></div>
+    </div>
+    <div id="footer-line">3 LOCKS · 9 CLUES · 12 OBJECTS · 1 DOOR · PROVED ESCAPABLE</div>
+    <button id="mute-btn" title="Sound on/off">SOUND ON</button>
+  </footer>
+</div>
+
+<div id="end-screen" class="hidden"></div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
